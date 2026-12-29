@@ -63,7 +63,10 @@
 // INITIALIZE_PLUGIN, but its globals come back from disk with it, so no flag kept here
 // could tell that apart from a boot. There is nothing for a guard to do either way,
 // which is why there's no guard.
-void notify_boot(Account account, Miiverse miiverse);
+//
+// With show off, nothing is posted and everything else still runs, because the update
+// toasts go out through the library and the defaults set here.
+void notify_boot(Account account, Miiverse miiverse, bool show);
 
 // One more info toast, for the update check, with the same defaults the boot toast set.
 // Answers 0 when the module took it, NOTIFY_UNAVAILABLE when notify_boot never got as far
@@ -79,8 +82,8 @@ int notify_add(const char *text);
 void notify_shutdown();
 
 // What notify_boot did, for the Debug page. `queued` is the working reading, and means
-// the module took the toast, not that the overlay has shown it yet. `init failed`,
-// `defaults refused` and `refused` carry the code the call returned, a
-// NotificationModuleStatus from libnotifications. `not run` means INITIALIZE_PLUGIN
-// never reached it.
+// the module took the toast, not that the overlay has shown it yet. `off` is the menu
+// setting. `init failed`, `defaults refused` and `refused` carry the code the call
+// returned, a NotificationModuleStatus from libnotifications. `not run` means
+// INITIALIZE_PLUGIN never reached it.
 const char *notify_status();
