@@ -120,7 +120,8 @@ the YouTube Patcher and the update check.
 Change any of the three, or run the WaraWara Plaza reset, and the console relaunches when you
 back out of the menu, which is what keeps a change whole. Back out having changed nothing and
 nothing happens. Every boot shows a toast naming the account server and Miiverse, like
-`Protarium + Protaverse Enabled`.
+`Protarium + Protaverse Enabled`. Set **Boot Message** to Disabled to turn it off. The update
+toast still shows.
 
 ### Account server
 
