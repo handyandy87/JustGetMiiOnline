@@ -45,4 +45,8 @@ public:
     // It does exactly one thing: puts Rose's SpotPass on offer with Protarium as the
     // account server, which choice.h otherwise keeps off and says why.
     static bool advanced_overrides;
+
+    // Whether the next boot shows the toast naming the account server and Miiverse. On
+    // unless you turn it off. The update toasts aren't covered by it.
+    static bool boot_toast;
 };

@@ -145,7 +145,7 @@
 WUPS_PLUGIN_NAME("JustGetMiiOnline");
 WUPS_PLUGIN_DESCRIPTION("Account server, Miiverse and SpotPass selection for Protarium, and a "
                         "YouTube patcher");
-WUPS_PLUGIN_VERSION("v1.0.5");
+WUPS_PLUGIN_VERSION("v1.0.6");
 WUPS_PLUGIN_AUTHOR("HandyAndy87");
 WUPS_PLUGIN_LICENSE("GPLv3");
 
@@ -178,7 +178,7 @@ INITIALIZE_PLUGIN() {
     // Last, and after Config::Init rather than before it, so the toast names the
     // settings this boot will actually use rather than whatever storage held before an
     // unrecognized value fell back.
-    notify_boot(Config::account, Config::miiverse);
+    notify_boot(Config::account, Config::miiverse, Config::boot_toast);
 }
 
 DEINITIALIZE_PLUGIN() {
