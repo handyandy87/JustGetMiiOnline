@@ -130,17 +130,19 @@ matchmaking with it.** Your friend list stays put, same NNID either way.
 
 Here's what you'd be walking away from. Protarium serves all of these:
 
-| Title | Title |
-|---|---|
-| Call of Duty: Black Ops II | Sonic & All-Stars Racing Transformed |
-| FAST Racing NEO | Splatoon: Splatfests |
-| Hyrule Warriors | Splatoon Global Testfire |
-| Lost Reavers | Super Mario Maker: 100 Mario Challenge |
-| Mario & Sonic at the Rio 2016 Olympic Games | Super Smash Bros. for Wii U: Conquest |
-| Mario & Sonic at the Sochi 2014 Olympic Winter Games | Terraria |
-| Mario Tennis: Ultra Smash | Trine 2 |
-| Monster Hunter 3 Ultimate | Wii Sports Club |
-| Puyo Puyo Tetris | Wii U Chat |
+| Title | Title | Title |
+|---|---|---|
+| Angry Birds Trilogy | Mario & Sonic at the Sochi 2014 Olympic Winter Games | Splatoon: Splatfests |
+| Assassin's Creed III | Mario Tennis: Ultra Smash | Super Mario Maker: 100 Mario Challenge |
+| Assassin's Creed IV: Black Flag | Minecraft: Wii U Edition: Public Mini Games | Super Smash Bros. for Wii U: Conquest |
+| Call of Duty: Black Ops II | Monster Hunter 3 Ultimate | Terraria |
+| Call of Duty: Ghosts | NBA 2K13 | Trine 2 |
+| FAST Racing NEO | Need for Speed: Most Wanted U | Tumblestone |
+| FIFA 13 | OlliOlli | Uplay app |
+| Hyrule Warriors | Puyo Puyo Tetris | Watch Dogs |
+| Just Dance 2014 to 2019 | Rayman Legends | Wii Sports Club |
+| Lost Reavers | Sonic & All-Stars Racing Transformed | Wii U Chat |
+| Mario & Sonic at the Rio 2016 Olympic Games | Splatoon Global Testfire | ZombiU |
 
 That list keeps growing, so check with Protarium for anything added since.
 
