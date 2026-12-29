@@ -82,7 +82,7 @@ char toast_status[40] = "not run";
 
 } // namespace
 
-void notify_boot(Account account, Miiverse miiverse) {
+void notify_boot(Account account, Miiverse miiverse, bool show) {
     const char *spelled = miiverse_text(miiverse);
     if (spelled == nullptr) {
         // Config::Init stores nothing but the three it names, so reaching here means a
@@ -124,6 +124,12 @@ void notify_boot(Account account, Miiverse miiverse) {
         return;
     }
     defaults_set = true;
+
+    // Only the boot toast stops here. The update toasts need everything above.
+    if (!show) {
+        std::snprintf(toast_status, sizeof(toast_status), "off");
+        return;
+    }
 
     const NotificationModuleStatus shown = NotificationModule_AddInfoNotification(toast_text);
     if (shown != NOTIFICATION_MODULE_RESULT_SUCCESS) {

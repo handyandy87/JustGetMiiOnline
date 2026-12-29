@@ -161,6 +161,7 @@ constexpr const char *GAME_ORIGINALS[] = {
     "api.disney.com",
     "onlineconfigservice.ubi.com",  // Rayman Legends, added in the r27 build
     "ags.voofoostudios.com",        // Pure Chess, added in the r27 build
+    "nba2k13.wii2.2ksports.com",    // NBA 2K13, added in the r29 build
 };
 
 // The domains their build catches by rule, tested as substrings because their

@@ -48,6 +48,7 @@
 Miiverse Config::miiverse = Miiverse::Protaverse;
 Account Config::account = Account::Protarium;
 SpotPass Config::spotpass = SpotPass::Protarium;
+bool Config::boot_toast = true;
 bool Config::change_needs_reboot = false;
 bool Config::advanced_overrides = false;
 
@@ -59,6 +60,7 @@ constexpr const char *KEY_SPOTPASS = "spotpass";
 constexpr const char *KEY_DEBUG_LOG = "debug_log";
 constexpr const char *KEY_ADVANCED_OVERRIDES = "advanced_overrides";
 constexpr const char *KEY_UPDATE_CHECK = "update_check";
+constexpr const char *KEY_BOOT_TOAST = "boot_toast";
 
 void log_storage(WUPSStorageError err, const char *what) {
     if (err != WUPS_STORAGE_ERROR_SUCCESS) {
@@ -269,6 +271,14 @@ void debug_log_changed(ConfigItemBoolean *, bool value) {
     log_storage(WUPSStorageAPI_StoreU32(nullptr, KEY_DEBUG_LOG, value ? 1u : 0u), KEY_DEBUG_LOG);
 }
 
+// Read at the next boot, the only time there's a boot toast to post, so changing it
+// doesn't relaunch the console. The update toasts don't look at it.
+void boot_toast_changed(ConfigItemBoolean *, bool value) {
+    Config::boot_toast = value;
+    log_storage(WUPSStorageAPI_StoreU32(nullptr, KEY_BOOT_TOAST, value ? 1u : 0u),
+                KEY_BOOT_TOAST);
+}
+
 // On by default, and stored. It decides whether the next boot checks, so it never sets
 // change_needs_reboot. update.h has the check.
 void update_check_changed(ConfigItemBoolean *, bool value) {
@@ -336,7 +346,7 @@ WUPSConfigAPICallbackStatus menu_opened(WUPSConfigCategoryHandle root) {
         }
     }
 
-    // Three settings, one action and the update switch at the root, with everything
+    // Three settings, one action and two switches at the root, with everything
     // diagnostic on a page of its own below them. The third setting is a line of text
     // rather than an item on the two pairings that have only one answer for it. What
     // each choice costs is in
@@ -427,6 +437,15 @@ WUPSConfigAPICallbackStatus menu_opened(WUPSConfigCategoryHandle root) {
             return WUPSCONFIG_API_CALLBACK_RESULT_ERROR;
         }
     }
+
+    WUPSConfigItemHandle toast_item;
+    err = WUPSConfigItemBoolean_CreateEx(KEY_BOOT_TOAST, "Boot Message", true,
+                                         Config::boot_toast, &boot_toast_changed, "Enabled",
+                                         "Disabled", &toast_item);
+    if (err != WUPSCONFIG_API_RESULT_SUCCESS) return log_config(err, __LINE__);
+
+    err = WUPSConfigAPI_Category_AddItem(root, toast_item);
+    if (err != WUPSCONFIG_API_RESULT_SUCCESS) return log_config(err, __LINE__);
 
     WUPSConfigItemHandle update_item;
     err = WUPSConfigItemBoolean_CreateEx(KEY_UPDATE_CHECK, "Check for Updates", true,
@@ -778,7 +797,7 @@ WUPSConfigAPICallbackStatus menu_opened(WUPSConfigCategoryHandle root) {
     // What the toast at boot did. A toast that never appeared looks the same whether the
     // module is missing, refused the defaults, refused the text, or took it and the
     // overlay never showed it, and only the last of those reads `queued`.
-    std::snprintf(line, sizeof(line), "Boot toast: %s", notify_status());
+    std::snprintf(line, sizeof(line), "Boot message: %s", notify_status());
     if (add_stub(activity, line) != WUPSCONFIG_API_CALLBACK_RESULT_SUCCESS) {
         return WUPSCONFIG_API_CALLBACK_RESULT_ERROR;
     }
@@ -1018,6 +1037,7 @@ void Config::Init() {
     log_set_enabled(load(KEY_DEBUG_LOG, 0) != 0);
 
     update_set_enabled(load(KEY_UPDATE_CHECK, 1) != 0);
+    Config::boot_toast = load(KEY_BOOT_TOAST, 1) != 0;
 
     olv_set_target(miiverse);
     token_set_target(miiverse);
